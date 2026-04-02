@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹 슈팅 게임</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #0f0c29; /* 우주 느낌의 어두운 배경 */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        h1 {
+            margin-bottom: 5px;
+            color: #00d2ff;
+            text-shadow: 0 0 10px #3a7bd5;
+        }
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+        canvas {
+            background: linear-gradient(to bottom, #000000, #1a1a2e);
+            border: 3px solid #00d2ff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>우주 방위대</h1>
+    <p>좌우 방향키: 이동 | 스페이스바: 사격</p>
+    
+    <canvas id="gameCanvas" width="400" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // 게임 상태 변수
+        let score = 0;
+        let isGameOver = false;
+        let animationId
